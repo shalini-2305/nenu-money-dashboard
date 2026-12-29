@@ -157,10 +157,10 @@ export function OverviewPage() {
             value={account}
             options={ACCOUNT_OPTIONS}
             onChange={(val) => setAccount(val as AccountFilter)}
-            className="min-w-[155px]"
+            className="w-full sm:w-auto sm:min-w-[155px]"
           />
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <Dropdown
               ariaLabel="From month"
               icon={Calendar}
@@ -168,7 +168,7 @@ export function OverviewPage() {
               value={fromMonth}
               options={fromOptions}
               onChange={setFromMonth}
-              className="min-w-[140px]"
+              className="min-w-[135px] flex-1 sm:flex-initial"
             />
             <Typography variant="caption" color="subtle">
               to
@@ -179,12 +179,12 @@ export function OverviewPage() {
               value={toMonth}
               options={toOptions}
               onChange={setToMonth}
-              className="min-w-[125px]"
+              className="min-w-[120px] flex-1 sm:flex-initial"
             />
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 sm:justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
           <Typography variant="caption" color="muted">
             Last load: {formatTimestamp(data?.lastLoadedAt ?? null)}
           </Typography>
@@ -203,7 +203,7 @@ export function OverviewPage() {
       {error && <Alert tone="error">{error}</Alert>}
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {metrics.map((metric, idx) => (
           <SummaryCard
             key={metric.id}
@@ -219,14 +219,14 @@ export function OverviewPage() {
       {loading && !data ? (
         <div className="space-y-6">
           <Card variant="default" padding="lg" className="space-y-4">
-            <div className="nenu-skeleton-bar h-5 w-48 rounded-lg" />
-            <div className="nenu-skeleton-bar h-3.5 w-64 rounded-lg" />
-            <div className="nenu-skeleton-bar h-56 w-full rounded-2xl" />
+            <div className="nenu-skeleton-bar h-5 w-48 rounded-[2px]" />
+            <div className="nenu-skeleton-bar h-3.5 w-64 rounded-[2px]" />
+            <div className="nenu-skeleton-bar h-56 w-full rounded-[2px]" />
           </Card>
           <Card variant="default" padding="lg" className="space-y-4">
-            <div className="nenu-skeleton-bar h-5 w-40 rounded-lg" />
-            <div className="nenu-skeleton-bar h-3.5 w-52 rounded-lg" />
-            <div className="nenu-skeleton-bar h-56 w-full rounded-2xl" />
+            <div className="nenu-skeleton-bar h-5 w-40 rounded-[2px]" />
+            <div className="nenu-skeleton-bar h-3.5 w-52 rounded-[2px]" />
+            <div className="nenu-skeleton-bar h-56 w-full rounded-[2px]" />
           </Card>
         </div>
       ) : (

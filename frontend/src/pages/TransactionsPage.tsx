@@ -199,7 +199,7 @@ export function TransactionsPage() {
                 page: '1',
               })
             }
-            className="min-w-[140px]"
+            className="min-w-[135px] flex-1 sm:flex-initial"
           />
 
           <Dropdown
@@ -208,7 +208,7 @@ export function TransactionsPage() {
             value={account}
             options={ACCOUNT_OPTIONS}
             onChange={(val) => updateParam({ account: val, page: '1' })}
-            className="min-w-[140px]"
+            className="min-w-[135px] flex-1 sm:flex-initial"
           />
 
           <Dropdown
@@ -218,7 +218,7 @@ export function TransactionsPage() {
             value={category}
             options={categoryFilterOptions}
             onChange={(val) => updateParam({ category: val, page: '1' })}
-            className="min-w-[165px]"
+            className="w-full sm:w-auto sm:min-w-[165px]"
           />
 
           {hasActiveFilters && (
@@ -251,16 +251,27 @@ export function TransactionsPage() {
 
       {/* Transactions Table */}
       <Card variant="default" padding="none" className="overflow-visible">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
+        {/* Desktop & Tablet Table (fits container without horizontal scroll) */}
+        <div className="hidden md:block">
+          <table className="w-full table-fixed divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50/80 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-5 py-3.5">Date</th>
-                <th className="px-5 py-3.5">Description</th>
-                <th className="px-5 py-3.5">Account</th>
-                <th className="px-5 py-3.5">Category</th>
-                <th className="px-5 py-3.5 text-right">In</th>
-                <th className="px-5 py-3.5 text-right">Out</th>
+                <th className="w-[100px] px-3 py-3.5 lg:w-[112px] lg:px-4">
+                  Date
+                </th>
+                <th className="w-auto px-3 py-3.5 lg:px-4">Description</th>
+                <th className="w-[72px] px-3 py-3.5 lg:w-[82px] lg:px-4">
+                  Account
+                </th>
+                <th className="w-[144px] px-3 py-3.5 lg:w-[164px] lg:px-4">
+                  Category
+                </th>
+                <th className="w-[88px] px-3 py-3.5 text-right lg:w-[104px] lg:px-4">
+                  In
+                </th>
+                <th className="w-[88px] px-3 py-3.5 text-right lg:w-[104px] lg:px-4">
+                  Out
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
@@ -268,7 +279,7 @@ export function TransactionsPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-12 text-center text-slate-500"
+                    className="px-4 py-12 text-center text-slate-500"
                   >
                     Loading transactions...
                   </td>
@@ -277,7 +288,7 @@ export function TransactionsPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-12 text-center text-slate-500"
+                    className="px-4 py-12 text-center text-slate-500"
                   >
                     No transactions match the current filters.
                   </td>
@@ -292,13 +303,16 @@ export function TransactionsPage() {
                       key={tx.id}
                       className="transition-colors hover:bg-slate-50/80"
                     >
-                      <td className="whitespace-nowrap px-5 py-3 text-slate-600 tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-3 text-xs text-slate-600 tabular-nums lg:px-4 lg:text-sm">
                         {formatDisplayDate(tx.date)}
                       </td>
-                      <td className="max-w-md truncate px-5 py-3 font-medium text-slate-900">
+                      <td
+                        className="truncate px-3 py-3 font-medium text-slate-900 lg:px-4"
+                        title={tx.description}
+                      >
                         {tx.description}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3">
+                      <td className="whitespace-nowrap px-3 py-3 lg:px-4">
                         <Badge
                           tone={tx.account === 'bank' ? 'brand' : 'balance'}
                           size="sm"
@@ -306,8 +320,8 @@ export function TransactionsPage() {
                           {tx.account === 'bank' ? 'Bank' : 'Card'}
                         </Badge>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3">
-                        <div className="inline-flex items-center gap-2">
+                      <td className="px-3 py-3 lg:px-4">
+                        <div className="flex items-center gap-1.5">
                           <Dropdown
                             ariaLabel={`Category for ${tx.description}`}
                             size="sm"
@@ -315,20 +329,20 @@ export function TransactionsPage() {
                             options={rowCategoryOptions}
                             disabled={savingId === tx.id}
                             onChange={(val) => handleCategoryChange(tx.id, val)}
-                            className="min-w-[130px]"
+                            className="min-w-0 flex-1"
                           />
                           {tx.categoryOverridden && (
                             <span
-                              className="h-2 w-2 rounded-full bg-[var(--violet)]"
+                              className="h-2 w-2 shrink-0 rounded-full bg-[var(--violet)]"
                               title="Category changed by user"
                             />
                           )}
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-[var(--success)]">
+                      <td className="whitespace-nowrap px-3 py-3 text-right font-semibold tabular-nums text-[var(--success)] lg:px-4">
                         {isInflow ? formatINR(tx.amount, true) : ''}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-[var(--text-primary)]">
+                      <td className="whitespace-nowrap px-3 py-3 text-right font-semibold tabular-nums text-[var(--text-primary)] lg:px-4">
                         {!isInflow ? formatINR(tx.amount, true) : ''}
                       </td>
                     </tr>
@@ -339,8 +353,77 @@ export function TransactionsPage() {
           </table>
         </div>
 
+        {/* Mobile Stacked List (no horizontal scroll on small screens) */}
+        <div className="divide-y divide-slate-100 md:hidden">
+          {loading && !data ? (
+            <div className="px-4 py-10 text-center text-sm text-slate-500">
+              Loading transactions...
+            </div>
+          ) : (data?.items.length ?? 0) === 0 ? (
+            <div className="px-4 py-10 text-center text-sm text-slate-500">
+              No transactions match the current filters.
+            </div>
+          ) : (
+            data?.items.map((tx) => {
+              const isInflow =
+                tx.direction === 'in' ||
+                (tx.direction === 'transfer' && tx.isRefund);
+              return (
+                <div key={tx.id} className="space-y-2.5 px-4 py-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="min-w-0 break-words text-sm font-medium text-slate-900">
+                      {tx.description}
+                    </p>
+                    <span
+                      className={`shrink-0 text-sm font-semibold tabular-nums ${
+                        isInflow
+                          ? 'text-[var(--success)]'
+                          : 'text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {isInflow ? '+' : ''}
+                      {formatINR(tx.amount, true)}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-slate-500 tabular-nums">
+                        {formatDisplayDate(tx.date)}
+                      </span>
+                      <Badge
+                        tone={tx.account === 'bank' ? 'brand' : 'balance'}
+                        size="sm"
+                      >
+                        {tx.account === 'bank' ? 'Bank' : 'Card'}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Dropdown
+                        ariaLabel={`Category for ${tx.description}`}
+                        size="sm"
+                        align="right"
+                        value={tx.category}
+                        options={rowCategoryOptions}
+                        disabled={savingId === tx.id}
+                        onChange={(val) => handleCategoryChange(tx.id, val)}
+                        className="w-36"
+                      />
+                      {tx.categoryOverridden && (
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full bg-[var(--violet)]"
+                          title="Category changed by user"
+                        />
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
         {/* Footer legend + pagination */}
-        <CardFooter className="flex flex-col items-start justify-between gap-3 rounded-b-[24px] sm:flex-row sm:items-center">
+        <CardFooter className="flex flex-col items-start justify-between gap-3 rounded-b-[2px] sm:flex-row sm:items-center">
           <div className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[var(--violet)]" />
             <Typography variant="caption" color="muted">

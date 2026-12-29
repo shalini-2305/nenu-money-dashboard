@@ -50,7 +50,7 @@ export function Card({
   return (
     <div
       style={style}
-      className={`relative overflow-hidden rounded-[24px] transition-all duration-200 ${
+      className={`relative overflow-hidden rounded-[2px] transition-all duration-200 ${
         VARIANT_CLASSES[variant]
       } ${PADDING_CLASSES[padding]} ${
         staggerIndex !== undefined ? 'nenu-reveal' : ''

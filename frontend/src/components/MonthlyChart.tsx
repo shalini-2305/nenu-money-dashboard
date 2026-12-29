@@ -45,13 +45,13 @@ export function MonthlyChart({
           title="Income and expenses by month"
           description="Click any month to inspect its transactions"
           action={
-            <div className="flex items-center gap-4 rounded-xl bg-[var(--bg-mist-subtle)] px-3 py-1.5 ring-1 ring-[var(--border)]">
+            <div className="flex items-center gap-4 rounded-[2px] bg-[var(--bg-mist-subtle)] px-3 py-1.5 ring-1 ring-[var(--border)]">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)]">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[var(--violet)]" />
+                <span className="h-2.5 w-2.5 rounded-[1px] bg-[var(--violet)]" />
                 Income
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#d2cdd8]" />
+                <span className="h-2.5 w-2.5 rounded-[1px] bg-[#d2cdd8]" />
                 Expenses
               </span>
             </div>
@@ -133,7 +133,7 @@ export function MonthlyChart({
       </div>
 
       {peakExpense && peakExpense.expenses > 0 && (
-        <div className="mt-5 flex items-center gap-3 rounded-2xl bg-[var(--bg-mist-subtle)] px-4 py-3 text-[13px] text-[var(--text-secondary)]">
+        <div className="mt-5 flex items-center gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg-mist-subtle)] px-4 py-3 text-[13px] text-[var(--text-secondary)]">
           <Sparkles
             className="h-4 w-4 shrink-0 text-[var(--violet)]"
             aria-hidden="true"

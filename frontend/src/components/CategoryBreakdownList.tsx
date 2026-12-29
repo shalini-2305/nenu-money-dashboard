@@ -58,9 +58,9 @@ export function CategoryBreakdownList({
                 key={item.category}
                 type="button"
                 onClick={() => onSelectCategory(item.category)}
-                className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-mist-subtle)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                className="group flex w-full cursor-pointer items-center gap-2 rounded-[2px] px-2 py-2 text-left transition-colors hover:bg-[var(--bg-mist-subtle)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] sm:gap-3 sm:px-2.5"
               >
-                <span className="w-24 shrink-0 truncate text-xs font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                <span className="w-20 shrink-0 truncate text-xs font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] sm:w-28">
                   {item.category}
                 </span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--bg-muted)]">
@@ -78,10 +78,10 @@ export function CategoryBreakdownList({
                   />
                 </div>
                 <div className="flex shrink-0 items-baseline gap-1.5 text-right">
-                  <span className="w-20 text-xs font-semibold tabular-nums text-[var(--text-primary)]">
+                  <span className="w-16 text-xs font-semibold tabular-nums text-[var(--text-primary)] sm:w-20">
                     {formatINR(item.amount)}
                   </span>
-                  <span className="w-8 text-[11px] tabular-nums text-[var(--text-muted)]">
+                  <span className="w-7 text-[11px] tabular-nums text-[var(--text-muted)] sm:w-8">
                     {share}%
                   </span>
                 </div>
