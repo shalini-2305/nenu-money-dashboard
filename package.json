@@ -1,0 +1,12 @@
+{
+  "name": "nenu-money-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Money Dashboard - Full-Stack Developer Assessment for Nenu AI",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "preview": "npm --prefix frontend run preview"
+  }
+}
