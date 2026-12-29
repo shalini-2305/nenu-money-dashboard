@@ -1,10 +1,20 @@
 import type { SummaryMetric, SummaryTone } from '../types/finance';
 import { formatINR } from '../utils/formatCurrency';
-import { Badge, Card, TONE_STYLES, Typography, type TextColor } from './ui';
+import {
+  Badge,
+  Card,
+  Sparkline,
+  TONE_STYLES,
+  Typography,
+  useCountUp,
+  type TextColor,
+} from './ui';
 
 interface SummaryCardProps {
   metric: SummaryMetric;
   subtitle?: string;
+  sparkValues?: number[];
+  staggerIndex?: number;
 }
 
 const HELPER_TEXT: Record<SummaryTone, string> = {
@@ -13,13 +23,20 @@ const HELPER_TEXT: Record<SummaryTone, string> = {
   balance: 'Net cash flow',
 };
 
-export function SummaryCard({ metric, subtitle }: SummaryCardProps) {
+export function SummaryCard({
+  metric,
+  subtitle,
+  sparkValues = [],
+  staggerIndex = 0,
+}: SummaryCardProps) {
   const Icon = metric.icon;
   const toneStyle = TONE_STYLES[metric.tone];
-  const formatted = formatINR(Math.abs(metric.amount));
+  const animatedAmount = useCountUp(metric.amount);
+  const roundedAmount = Math.round(animatedAmount);
+  const formatted = formatINR(Math.abs(roundedAmount));
   const displayValue = metric.prefixSign
-    ? `${metric.amount >= 0 ? '+' : '-'}${formatted}`
-    : formatINR(metric.amount);
+    ? `${roundedAmount >= 0 ? '+' : '-'}${formatted}`
+    : formatINR(roundedAmount);
 
   let valueColor: TextColor = 'default';
   if (metric.tone === 'balance') {
@@ -32,12 +49,13 @@ export function SummaryCard({ metric, subtitle }: SummaryCardProps) {
       padding="md"
       accentTone={metric.tone}
       interactive
+      staggerIndex={staggerIndex}
       className="flex flex-col justify-between"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Typography variant="label" color="muted">
+            <Typography variant="label" color="secondary">
               {metric.label}
             </Typography>
             {subtitle && (
@@ -58,7 +76,13 @@ export function SummaryCard({ metric, subtitle }: SummaryCardProps) {
         </span>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+      {sparkValues.length > 0 && (
+        <div className="mt-3">
+          <Sparkline values={sparkValues} tone={metric.tone} />
+        </div>
+      )}
+
+      <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3">
         <div className="flex items-center gap-2">
           <span
             className={`h-1.5 w-1.5 rounded-full ${toneStyle.dot}`}

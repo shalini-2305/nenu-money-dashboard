@@ -22,26 +22,26 @@ export type TextColor =
   | 'inverse';
 
 export const TYPOGRAPHY_STYLES: Record<TypographyVariant, string> = {
-  'page-title': 'text-xl font-semibold tracking-tight leading-tight',
-  'section-title': 'text-base font-semibold tracking-tight leading-snug',
-  'card-title': 'text-[15px] font-semibold tracking-tight leading-snug',
-  kpi: 'text-2xl sm:text-[28px] font-bold tracking-tight leading-none tabular-nums',
+  'page-title': 'text-[22px] sm:text-2xl font-semibold tracking-[-0.02em] leading-tight',
+  'section-title': 'text-lg font-semibold tracking-[-0.01em] leading-snug',
+  'card-title': 'text-[17px] font-semibold tracking-[-0.01em] leading-snug',
+  kpi: 'text-[28px] sm:text-[30px] font-bold tracking-[-0.02em] leading-none tabular-nums',
   body: 'text-sm font-normal leading-relaxed',
   label: 'text-[13px] font-medium leading-snug',
-  caption: 'text-xs font-normal leading-normal',
-  overline: 'text-[11px] font-semibold uppercase tracking-wider leading-none',
+  caption: 'text-xs font-medium leading-normal',
+  overline: 'text-[11px] font-semibold uppercase tracking-[0.1em] leading-tight',
 };
 
 export const TEXT_COLORS: Record<TextColor, string> = {
-  default: 'text-slate-900',
-  secondary: 'text-slate-700',
-  muted: 'text-slate-500',
-  subtle: 'text-slate-400',
-  brand: 'text-teal-700',
-  income: 'text-emerald-700',
-  expense: 'text-rose-700',
-  balance: 'text-indigo-700',
-  inverse: 'text-white',
+  default: 'text-[var(--text-primary)]',
+  secondary: 'text-[var(--text-secondary)]',
+  muted: 'text-[var(--text-muted)]',
+  subtle: 'text-[var(--text-disabled)]',
+  brand: 'text-[var(--violet)]',
+  income: 'text-[var(--success)]',
+  expense: 'text-[var(--danger)]',
+  balance: 'text-[var(--violet)]',
+  inverse: 'text-[var(--text-inverse)]',
 };
 
 export interface ToneStyle {
@@ -50,42 +50,54 @@ export interface ToneStyle {
   accentBar: string;
   dot: string;
   text: string;
+  stroke: string;
+  areaFill: string;
 }
 
 export const TONE_STYLES: Record<Tone, ToneStyle> = {
   neutral: {
-    badge: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200/80',
-    iconBg: 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200/70',
-    accentBar: 'bg-slate-400',
-    dot: 'bg-slate-500',
-    text: 'text-slate-700',
+    badge: 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] ring-1 ring-inset ring-[var(--border)]',
+    iconBg: 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]',
+    accentBar: 'bg-[var(--border-strong)]',
+    dot: 'bg-[var(--text-muted)]',
+    text: 'text-[var(--text-secondary)]',
+    stroke: '#6b6672',
+    areaFill: '#f4f2f7',
   },
   brand: {
-    badge: 'bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-200/80',
-    iconBg: 'bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-200/70',
-    accentBar: 'bg-teal-600',
-    dot: 'bg-teal-600',
-    text: 'text-teal-700',
+    badge: 'bg-[var(--violet-tint)] text-[var(--violet)] ring-1 ring-inset ring-[var(--violet-soft)]',
+    iconBg: 'bg-[var(--violet-tint)] text-[var(--violet)]',
+    accentBar: 'bg-[var(--violet)]',
+    dot: 'bg-[var(--violet)]',
+    text: 'text-[var(--violet)]',
+    stroke: '#4c1d95',
+    areaFill: '#f3effb',
   },
   income: {
-    badge: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/80',
-    iconBg: 'bg-emerald-50 text-emerald-600 ring-1 ring-inset ring-emerald-200/80',
-    accentBar: 'bg-emerald-500',
-    dot: 'bg-emerald-500',
-    text: 'text-emerald-700',
+    badge: 'bg-[var(--success-tint)] text-[var(--success)] ring-1 ring-inset ring-[#cde2d5]',
+    iconBg: 'bg-[var(--success-tint)] text-[var(--success)]',
+    accentBar: 'bg-[var(--success)]',
+    dot: 'bg-[var(--success)]',
+    text: 'text-[var(--success)]',
+    stroke: '#3a7356',
+    areaFill: '#e7f1eb',
   },
   expense: {
-    badge: 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200/80',
-    iconBg: 'bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-200/80',
-    accentBar: 'bg-rose-500',
-    dot: 'bg-rose-500',
-    text: 'text-rose-700',
+    badge: 'bg-[var(--danger-tint)] text-[var(--danger)] ring-1 ring-inset ring-[#fecaca]',
+    iconBg: 'bg-[var(--danger-tint)] text-[var(--danger)]',
+    accentBar: 'bg-[var(--danger)]',
+    dot: 'bg-[var(--danger)]',
+    text: 'text-[var(--danger)]',
+    stroke: '#b91c1c',
+    areaFill: '#fee2e2',
   },
   balance: {
-    badge: 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-200/80',
-    iconBg: 'bg-indigo-50 text-indigo-600 ring-1 ring-inset ring-indigo-200/80',
-    accentBar: 'bg-indigo-500',
-    dot: 'bg-indigo-500',
-    text: 'text-indigo-700',
+    badge: 'bg-[var(--violet-tint)] text-[var(--violet)] ring-1 ring-inset ring-[var(--violet-soft)]',
+    iconBg: 'bg-[var(--violet-tint)] text-[var(--violet)]',
+    accentBar: 'bg-[var(--violet)]',
+    dot: 'bg-[var(--violet)]',
+    text: 'text-[var(--violet)]',
+    stroke: '#4c1d95',
+    areaFill: '#f3effb',
   },
 };

@@ -135,6 +135,13 @@ export function OverviewPage() {
       ? `${fromMonth || months[0]?.value || ''} – ${toMonth || months[months.length - 1]?.value || ''}`
       : `${months.length || 12} months`;
 
+  const monthly = data?.monthly ?? [];
+  const sparkByMetric: Record<string, number[]> = {
+    'total-income': monthly.map((m) => m.income),
+    'total-expenses': monthly.map((m) => m.expenses),
+    'net-balance': monthly.map((m) => m.income - m.expenses),
+  };
+
   return (
     <section className="space-y-6">
       {/* Header & Controls */}
@@ -196,33 +203,44 @@ export function OverviewPage() {
       {error && <Alert tone="error">{error}</Alert>}
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {metrics.map((metric) => (
-          <SummaryCard key={metric.id} metric={metric} subtitle={periodLabel} />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {metrics.map((metric, idx) => (
+          <SummaryCard
+            key={metric.id}
+            metric={metric}
+            subtitle={periodLabel}
+            sparkValues={sparkByMetric[metric.id]}
+            staggerIndex={idx}
+          />
         ))}
       </div>
 
       {/* Charts */}
       {loading && !data ? (
-        <Card variant="default" padding="lg" className="py-12 text-center">
-          <Typography variant="body" color="muted">
-            Loading dashboard...
-          </Typography>
-        </Card>
+        <div className="space-y-6">
+          <Card variant="default" padding="lg" className="space-y-4">
+            <div className="nenu-skeleton-bar h-5 w-48 rounded-lg" />
+            <div className="nenu-skeleton-bar h-3.5 w-64 rounded-lg" />
+            <div className="nenu-skeleton-bar h-56 w-full rounded-2xl" />
+          </Card>
+          <Card variant="default" padding="lg" className="space-y-4">
+            <div className="nenu-skeleton-bar h-5 w-40 rounded-lg" />
+            <div className="nenu-skeleton-bar h-3.5 w-52 rounded-lg" />
+            <div className="nenu-skeleton-bar h-56 w-full rounded-2xl" />
+          </Card>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <MonthlyChart
-              data={data?.monthly ?? []}
-              onSelectMonth={handleSelectMonth}
-            />
-          </div>
-          <div className="lg:col-span-1">
-            <CategoryBreakdownList
-              data={data?.byCategory ?? []}
-              onSelectCategory={handleSelectCategory}
-            />
-          </div>
+        <div className="space-y-6">
+          <MonthlyChart
+            data={monthly}
+            onSelectMonth={handleSelectMonth}
+            staggerIndex={3}
+          />
+          <CategoryBreakdownList
+            data={data?.byCategory ?? []}
+            onSelectCategory={handleSelectCategory}
+            staggerIndex={4}
+          />
         </div>
       )}
     </section>

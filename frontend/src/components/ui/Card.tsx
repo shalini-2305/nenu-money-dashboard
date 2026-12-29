@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { TONE_STYLES, type Tone } from './tokens';
 import { Typography } from './Typography';
 
@@ -11,22 +11,25 @@ interface CardProps {
   padding?: CardPadding;
   accentTone?: Tone;
   interactive?: boolean;
+  staggerIndex?: number;
   className?: string;
 }
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
   default:
-    'bg-white border border-slate-200/90 shadow-[var(--shadow-card)]',
+    'bg-[var(--bg-card)] border border-[var(--border)] shadow-[var(--shadow-sm)]',
   elevated:
-    'bg-white border border-slate-200/80 shadow-[var(--shadow-card-hover)]',
-  subtle: 'bg-slate-50/80 border border-slate-200/70',
-  outlined: 'bg-white border border-slate-200',
+    'bg-[var(--bg-card)] border border-[var(--border)] shadow-[var(--shadow-md)]',
+  subtle:
+    'bg-[var(--bg-mist-subtle)] border border-[var(--border)]',
+  outlined:
+    'bg-[var(--bg-card)] border border-[var(--border-strong)]',
 };
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
   none: '',
   sm: 'p-4',
-  md: 'p-5',
+  md: 'p-5 sm:p-6',
   lg: 'p-6',
 };
 
@@ -36,15 +39,24 @@ export function Card({
   padding = 'md',
   accentTone,
   interactive = false,
+  staggerIndex,
   className = '',
 }: CardProps) {
+  const style =
+    staggerIndex !== undefined
+      ? ({ '--stagger': staggerIndex } as CSSProperties)
+      : undefined;
+
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl transition-all duration-200 ${
+      style={style}
+      className={`relative overflow-hidden rounded-[24px] transition-all duration-200 ${
         VARIANT_CLASSES[variant]
       } ${PADDING_CLASSES[padding]} ${
+        staggerIndex !== undefined ? 'nenu-reveal' : ''
+      } ${
         interactive
-          ? 'hover:-translate-y-0.5 hover:border-slate-300/90 hover:shadow-[var(--shadow-card-hover)]'
+          ? 'hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)]'
           : ''
       } ${className}`.trim()}
     >
@@ -81,7 +93,7 @@ export function CardHeader({
           {title}
         </Typography>
         {description && (
-          <Typography variant="caption" color="muted" className="mt-0.5 block">
+          <Typography variant="caption" color="muted" className="mt-1 block">
             {description}
           </Typography>
         )}
@@ -99,7 +111,7 @@ interface CardFooterProps {
 export function CardFooter({ children, className = '' }: CardFooterProps) {
   return (
     <div
-      className={`border-t border-slate-100 bg-slate-50/70 px-5 py-3 ${className}`.trim()}
+      className={`border-t border-[var(--border)] bg-[var(--bg-mist-subtle)] px-5 py-3.5 ${className}`.trim()}
     >
       {children}
     </div>

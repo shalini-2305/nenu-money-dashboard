@@ -23,8 +23,8 @@ interface DropdownProps {
 }
 
 const TRIGGER_SIZE_CLASSES: Record<DropdownSize, string> = {
-  sm: 'h-7 gap-1.5 rounded-lg px-2.5 text-xs',
-  md: 'h-9 gap-2 rounded-lg px-3 text-sm',
+  sm: 'h-8 gap-1.5 rounded-xl px-2.5 text-xs',
+  md: 'h-9 gap-2 rounded-xl px-3.5 text-sm',
 };
 
 export function Dropdown({
@@ -93,8 +93,8 @@ export function Dropdown({
         aria-controls={listboxId}
         disabled={disabled}
         onClick={() => setOpen((prev) => !prev)}
-        className={`inline-flex w-full cursor-pointer items-center justify-between border border-slate-200 bg-white font-medium text-slate-700 shadow-xs transition-all duration-150 hover:border-slate-300 hover:bg-slate-50/70 hover:text-slate-900 focus:outline-none focus-visible:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600/20 disabled:cursor-not-allowed disabled:opacity-55 ${
-          open ? 'border-teal-600 ring-2 ring-teal-600/15' : ''
+        className={`inline-flex w-full cursor-pointer items-center justify-between border border-[var(--border)] bg-[var(--bg-card)] font-medium text-[var(--text-primary)] shadow-[var(--shadow-xs)] transition-all duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-mist-subtle)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-1 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 ${
+          open ? 'border-[var(--violet)] ring-2 ring-[var(--violet-soft)]' : ''
         } ${TRIGGER_SIZE_CLASSES[size]}`}
       >
         <span className="flex min-w-0 items-center gap-1.5 truncate">
@@ -102,20 +102,20 @@ export function Dropdown({
             <Icon
               className={`${
                 size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4'
-              } shrink-0 text-slate-400`}
+              } shrink-0 text-[var(--text-muted)]`}
               aria-hidden="true"
             />
           )}
           {prefix && (
-            <span className="font-normal text-slate-400">{prefix}</span>
+            <span className="font-normal text-[var(--text-muted)]">{prefix}</span>
           )}
           <span className="truncate">{displayLabel}</span>
         </span>
         <ChevronDown
           className={`${
             size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4'
-          } shrink-0 text-slate-400 transition-transform duration-150 ${
-            open ? 'rotate-180 text-slate-600' : ''
+          } shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${
+            open ? 'rotate-180 text-[var(--violet)]' : ''
           }`}
           aria-hidden="true"
         />
@@ -126,7 +126,7 @@ export function Dropdown({
           id={listboxId}
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute z-50 mt-1.5 max-h-64 min-w-full overflow-auto rounded-xl border border-slate-200/90 bg-white p-1 shadow-[var(--shadow-dropdown)] focus:outline-none ${
+          className={`absolute z-50 mt-1.5 max-h-64 min-w-full overflow-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-1.5 shadow-[var(--shadow-lg)] focus:outline-none ${
             align === 'right' ? 'right-0' : 'left-0'
           } ${menuClassName}`.trim()}
         >
@@ -141,18 +141,18 @@ export function Dropdown({
                 <button
                   type="button"
                   onClick={() => handleSelect(option.value)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-left transition-colors ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-1.5 text-left transition-colors ${
                     size === 'sm' ? 'text-xs' : 'text-sm'
                   } ${
                     isSelected
-                      ? 'bg-teal-50/90 font-semibold text-teal-800'
-                      : 'font-normal text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
+                      ? 'bg-[var(--violet-tint)] font-semibold text-[var(--violet)]'
+                      : 'font-normal text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <span className="truncate">{option.label}</span>
                   {isSelected && (
                     <Check
-                      className="h-3.5 w-3.5 shrink-0 text-teal-700"
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--violet)]"
                       aria-hidden="true"
                     />
                   )}

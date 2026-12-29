@@ -13,6 +13,7 @@ export {
   type DropdownOption,
   type DropdownSize,
 } from './Dropdown';
+export { Sparkline } from './Sparkline';
 export {
   TEXT_COLORS,
   TONE_STYLES,
@@ -22,3 +23,4 @@ export {
   type TypographyVariant,
 } from './tokens';
 export { Typography } from './Typography';
+export { useCountUp } from './useCountUp';

@@ -234,7 +234,7 @@ export function TransactionsPage() {
 
         <div className="relative w-full lg:w-72">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
           />
           <input
@@ -242,7 +242,7 @@ export function TransactionsPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search description"
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pr-3 pl-9 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+            className="h-9 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] pr-3 pl-9 text-sm text-[var(--text-primary)] shadow-[var(--shadow-xs)] placeholder:text-[var(--text-disabled)] focus:border-[var(--violet)] focus:ring-2 focus:ring-[var(--violet-soft)] focus:outline-none"
           />
         </div>
       </Card>
@@ -319,16 +319,16 @@ export function TransactionsPage() {
                           />
                           {tx.categoryOverridden && (
                             <span
-                              className="h-2 w-2 rounded-full bg-teal-600"
+                              className="h-2 w-2 rounded-full bg-[var(--violet)]"
                               title="Category changed by user"
                             />
                           )}
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-emerald-700">
+                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-[var(--success)]">
                         {isInflow ? formatINR(tx.amount, true) : ''}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-slate-800">
+                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-[var(--text-primary)]">
                         {!isInflow ? formatINR(tx.amount, true) : ''}
                       </td>
                     </tr>
@@ -340,9 +340,9 @@ export function TransactionsPage() {
         </div>
 
         {/* Footer legend + pagination */}
-        <CardFooter className="flex flex-col items-start justify-between gap-3 rounded-b-2xl sm:flex-row sm:items-center">
+        <CardFooter className="flex flex-col items-start justify-between gap-3 rounded-b-[24px] sm:flex-row sm:items-center">
           <div className="inline-flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-teal-600" />
+            <span className="h-2 w-2 rounded-full bg-[var(--violet)]" />
             <Typography variant="caption" color="muted">
               A category the user changed. The change stays after the next load.
             </Typography>

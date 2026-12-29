@@ -14,18 +14,18 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-teal-700 text-white shadow-xs hover:bg-teal-800 active:bg-teal-900 focus-visible:ring-teal-700',
+    'bg-[var(--cta)] text-white shadow-[var(--shadow-xs)] hover:bg-[var(--cta-hover)] focus-visible:ring-[var(--focus-ring)]',
   secondary:
-    'bg-slate-900 text-white shadow-xs hover:bg-slate-800 active:bg-slate-950 focus-visible:ring-slate-900',
+    'bg-[var(--violet)] text-white shadow-[var(--shadow-xs)] hover:bg-[#3b1578] focus-visible:ring-[var(--violet)]',
   outline:
-    'border border-slate-200 bg-white text-slate-700 shadow-xs hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-slate-400',
+    'border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[var(--shadow-xs)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] focus-visible:ring-[var(--focus-ring)]',
   ghost:
-    'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-400',
+    'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] focus-visible:ring-[var(--focus-ring)]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium',
-  md: 'h-9 gap-2 rounded-lg px-3.5 text-sm font-medium',
+  sm: 'h-8 gap-1.5 rounded-xl px-3 text-xs font-medium',
+  md: 'h-9 gap-2 rounded-xl px-4 text-sm font-medium',
 };
 
 export function Button({
@@ -43,7 +43,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex cursor-pointer items-center justify-center whitespace-nowrap transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-55 ${
+      className={`inline-flex cursor-pointer items-center justify-center whitespace-nowrap transition-all duration-150 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55 ${
         VARIANT_CLASSES[variant]
       } ${SIZE_CLASSES[size]} ${className}`.trim()}
       {...rest}
