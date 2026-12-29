@@ -20,6 +20,9 @@ build/
 coverage/
 *.tsbuildinfo
 
+# Runtime backend storage
+backend/storage/
+
 # Logs
 *.log
 npm-debug.log*
