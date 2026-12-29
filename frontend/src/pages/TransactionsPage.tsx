@@ -1,6 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Landmark,
+  Search,
+  Tag,
+} from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  CardFooter,
+  Dropdown,
+  Typography,
+  type DropdownOption,
+} from '../components/ui';
 import {
   fetchDashboard,
   fetchTransactions,
@@ -14,6 +31,12 @@ import type {
 import { formatDisplayDate, formatINR } from '../utils/formatCurrency';
 
 const PAGE_SIZE = 50;
+
+const ACCOUNT_OPTIONS: DropdownOption[] = [
+  { value: 'all', label: 'All accounts' },
+  { value: 'bank', label: 'Bank' },
+  { value: 'card', label: 'Card' },
+];
 
 export function TransactionsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -124,6 +147,23 @@ export function TransactionsPage() {
     }
   };
 
+  const monthOptions: DropdownOption[] = [
+    { value: '', label: 'All months' },
+    ...months,
+  ];
+  const categoryFilterOptions: DropdownOption[] = [
+    { value: 'All', label: 'All' },
+    ...categories.map((cat) => ({ value: cat, label: cat })),
+  ];
+  const rowCategoryOptions: DropdownOption[] = categories.map((cat) => ({
+    value: cat,
+    label: cat,
+  }));
+
+  const hasActiveFilters = Boolean(
+    month || from || to || account !== 'all' || category !== 'All' || search,
+  );
+
   const total = data?.total ?? 0;
   const startIdx = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const endIdx = Math.min(total, page * PAGE_SIZE);
@@ -131,75 +171,64 @@ export function TransactionsPage() {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+        <Typography variant="page-title" as="h2">
           Transactions
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        </Typography>
+        <Typography variant="body" color="muted" className="mt-1">
           Filter, search, and recategorize transactions in place.
-        </p>
+        </Typography>
       </div>
 
       {/* Filters Bar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+      <Card
+        variant="default"
+        padding="sm"
+        className="flex flex-col gap-3 overflow-visible lg:flex-row lg:items-center lg:justify-between"
+      >
         <div className="flex flex-wrap items-center gap-2.5">
-          <select
-            aria-label="Filter by month"
+          <Dropdown
+            ariaLabel="Filter by month"
+            icon={Calendar}
             value={month}
-            onChange={(e) =>
+            options={monthOptions}
+            onChange={(val) =>
               updateParam({
-                month: e.target.value || null,
+                month: val || null,
                 from: null,
                 to: null,
                 page: '1',
               })
             }
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-slate-400 focus:outline-none"
-          >
-            <option value="">All months</option>
-            {months.map((m) => (
-              <option key={m.value} value={m.value}>
-                {m.label}
-              </option>
-            ))}
-          </select>
+            className="min-w-[140px]"
+          />
 
-          <select
-            aria-label="Filter by account"
+          <Dropdown
+            ariaLabel="Filter by account"
+            icon={Landmark}
             value={account}
-            onChange={(e) =>
-              updateParam({ account: e.target.value, page: '1' })
-            }
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-slate-400 focus:outline-none"
-          >
-            <option value="all">All accounts</option>
-            <option value="bank">Bank</option>
-            <option value="card">Card</option>
-          </select>
+            options={ACCOUNT_OPTIONS}
+            onChange={(val) => updateParam({ account: val, page: '1' })}
+            className="min-w-[140px]"
+          />
 
-          <select
-            aria-label="Filter by category"
+          <Dropdown
+            ariaLabel="Filter by category"
+            icon={Tag}
+            prefix="Category:"
             value={category}
-            onChange={(e) =>
-              updateParam({ category: e.target.value, page: '1' })
-            }
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-slate-400 focus:outline-none"
-          >
-            <option value="All">Category: All</option>
-            {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+            options={categoryFilterOptions}
+            onChange={(val) => updateParam({ category: val, page: '1' })}
+            className="min-w-[165px]"
+          />
 
-          {(month || from || to || account !== 'all' || category !== 'All' || search) && (
-            <button
-              type="button"
+          {hasActiveFilters && (
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setSearchParams(new URLSearchParams())}
-              className="rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800"
             >
               Clear filters
-            </button>
+            </Button>
           )}
         </div>
 
@@ -213,29 +242,25 @@ export function TransactionsPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search description"
-            className="w-full rounded-lg border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pr-3 pl-9 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
           />
         </div>
-      </div>
+      </Card>
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      {error && <Alert tone="error">{error}</Alert>}
 
       {/* Transactions Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xs">
+      <Card variant="default" padding="none" className="overflow-visible">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50/80 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <thead className="bg-slate-50/80 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3">Description</th>
-                <th className="px-4 py-3">Account</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3 text-right">In</th>
-                <th className="px-4 py-3 text-right">Out</th>
+                <th className="px-5 py-3.5">Date</th>
+                <th className="px-5 py-3.5">Description</th>
+                <th className="px-5 py-3.5">Account</th>
+                <th className="px-5 py-3.5">Category</th>
+                <th className="px-5 py-3.5 text-right">In</th>
+                <th className="px-5 py-3.5 text-right">Out</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
@@ -243,7 +268,7 @@ export function TransactionsPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-4 py-10 text-center text-slate-500"
+                    className="px-5 py-12 text-center text-slate-500"
                   >
                     Loading transactions...
                   </td>
@@ -252,7 +277,7 @@ export function TransactionsPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-4 py-10 text-center text-slate-500"
+                    className="px-5 py-12 text-center text-slate-500"
                   >
                     No transactions match the current filters.
                   </td>
@@ -265,34 +290,33 @@ export function TransactionsPage() {
                   return (
                     <tr
                       key={tx.id}
-                      className="transition-colors hover:bg-slate-50/70"
+                      className="transition-colors hover:bg-slate-50/80"
                     >
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-600">
+                      <td className="whitespace-nowrap px-5 py-3 text-slate-600 tabular-nums">
                         {formatDisplayDate(tx.date)}
                       </td>
-                      <td className="max-w-md truncate px-4 py-3 font-medium text-slate-900">
+                      <td className="max-w-md truncate px-5 py-3 font-medium text-slate-900">
                         {tx.description}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-600">
-                        {tx.account === 'bank' ? 'Bank' : 'Card'}
+                      <td className="whitespace-nowrap px-5 py-3">
+                        <Badge
+                          tone={tx.account === 'bank' ? 'brand' : 'balance'}
+                          size="sm"
+                        >
+                          {tx.account === 'bank' ? 'Bank' : 'Card'}
+                        </Badge>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3">
+                      <td className="whitespace-nowrap px-5 py-3">
                         <div className="inline-flex items-center gap-2">
-                          <select
-                            aria-label={`Category for ${tx.description}`}
+                          <Dropdown
+                            ariaLabel={`Category for ${tx.description}`}
+                            size="sm"
                             value={tx.category}
+                            options={rowCategoryOptions}
                             disabled={savingId === tx.id}
-                            onChange={(e) =>
-                              handleCategoryChange(tx.id, e.target.value)
-                            }
-                            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 focus:border-slate-400 focus:outline-none disabled:opacity-60"
-                          >
-                            {categories.map((cat) => (
-                              <option key={cat} value={cat}>
-                                {cat}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={(val) => handleCategoryChange(tx.id, val)}
+                            className="min-w-[130px]"
+                          />
                           {tx.categoryOverridden && (
                             <span
                               className="h-2 w-2 rounded-full bg-teal-600"
@@ -301,10 +325,10 @@ export function TransactionsPage() {
                           )}
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-emerald-700">
+                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-emerald-700">
                         {isInflow ? formatINR(tx.amount, true) : ''}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-slate-800">
+                      <td className="whitespace-nowrap px-5 py-3 text-right font-semibold tabular-nums text-slate-800">
                         {!isInflow ? formatINR(tx.amount, true) : ''}
                       </td>
                     </tr>
@@ -316,41 +340,39 @@ export function TransactionsPage() {
         </div>
 
         {/* Footer legend + pagination */}
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-4 py-3 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <CardFooter className="flex flex-col items-start justify-between gap-3 rounded-b-2xl sm:flex-row sm:items-center">
           <div className="inline-flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-teal-600" />
-            <span>
+            <Typography variant="caption" color="muted">
               A category the user changed. The change stays after the next load.
-            </span>
+            </Typography>
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
-            <span className="tabular-nums">
+            <Typography variant="caption" color="muted" className="tabular-nums">
               {startIdx} to {endIdx} of {total}
-            </span>
+            </Typography>
             <div className="inline-flex items-center gap-1">
-              <button
-                type="button"
+              <Button
+                variant="outline"
+                size="sm"
+                icon={ChevronLeft}
                 disabled={page <= 1}
                 onClick={() => updateParam({ page: String(page - 1) })}
                 aria-label="Previous page"
-                className="rounded-md border border-slate-200 bg-white p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
+              />
+              <Button
+                variant="outline"
+                size="sm"
+                icon={ChevronRight}
                 disabled={!data || page >= data.totalPages}
                 onClick={() => updateParam({ page: String(page + 1) })}
                 aria-label="Next page"
-                className="rounded-md border border-slate-200 bg-white p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-40"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
+              />
             </div>
           </div>
-        </div>
-      </div>
+        </CardFooter>
+      </Card>
     </section>
   );
 }

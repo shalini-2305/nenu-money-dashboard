@@ -1,54 +1,80 @@
 import type { SummaryMetric, SummaryTone } from '../types/finance';
 import { formatINR } from '../utils/formatCurrency';
+import { Badge, Card, TONE_STYLES, Typography, type TextColor } from './ui';
 
 interface SummaryCardProps {
   metric: SummaryMetric;
   subtitle?: string;
 }
 
-const TONE_STYLES: Record<SummaryTone, { badge: string; value: string }> = {
-  income: {
-    badge: 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70',
-    value: 'text-slate-900',
-  },
-  expense: {
-    badge: 'bg-rose-50 text-rose-600 ring-1 ring-rose-200/70',
-    value: 'text-slate-900',
-  },
-  balance: {
-    badge: 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200/70',
-    value: 'text-slate-900',
-  },
+const HELPER_TEXT: Record<SummaryTone, string> = {
+  income: 'Total inflows for period',
+  expense: 'Total outflows for period',
+  balance: 'Net cash flow',
 };
 
 export function SummaryCard({ metric, subtitle }: SummaryCardProps) {
   const Icon = metric.icon;
-  const styles = TONE_STYLES[metric.tone];
+  const toneStyle = TONE_STYLES[metric.tone];
   const formatted = formatINR(Math.abs(metric.amount));
   const displayValue = metric.prefixSign
     ? `${metric.amount >= 0 ? '+' : '-'}${formatted}`
     : formatINR(metric.amount);
 
+  let valueColor: TextColor = 'default';
+  if (metric.tone === 'balance') {
+    valueColor = metric.amount >= 0 ? 'income' : 'expense';
+  }
+
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <span className="text-sm font-medium text-slate-500">
-            {metric.label}
-          </span>
-          {subtitle && (
-            <span className="ml-2 text-xs text-slate-400">{subtitle}</span>
-          )}
+    <Card
+      variant="default"
+      padding="md"
+      accentTone={metric.tone}
+      interactive
+      className="flex flex-col justify-between"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Typography variant="label" color="muted">
+              {metric.label}
+            </Typography>
+            {subtitle && (
+              <Badge tone="neutral" size="sm">
+                {subtitle}
+              </Badge>
+            )}
+          </div>
+          <Typography variant="kpi" color={valueColor} className="pt-1">
+            {displayValue}
+          </Typography>
         </div>
+
         <span
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${styles.badge}`}
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${toneStyle.iconBg}`}
         >
-          <Icon className="h-4 w-4" aria-hidden="true" />
+          <Icon className="h-4.5 w-4.5" aria-hidden="true" />
         </span>
       </div>
-      <p className={`mt-3 text-2xl font-semibold tracking-tight sm:text-3xl ${styles.value}`}>
-        {displayValue}
-      </p>
-    </div>
+
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+        <div className="flex items-center gap-2">
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${toneStyle.dot}`}
+            aria-hidden="true"
+          />
+          <Typography variant="caption" color="muted">
+            {HELPER_TEXT[metric.tone]}
+          </Typography>
+        </div>
+
+        {metric.tone === 'balance' && (
+          <Badge tone={metric.amount >= 0 ? 'income' : 'expense'} size="sm" dot>
+            {metric.amount >= 0 ? 'Surplus' : 'Deficit'}
+          </Badge>
+        )}
+      </div>
+    </Card>
   );
 }

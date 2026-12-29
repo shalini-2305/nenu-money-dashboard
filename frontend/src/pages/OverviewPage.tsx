@@ -1,9 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, RefreshCw, Scale } from 'lucide-react';
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  Calendar,
+  Landmark,
+  RefreshCw,
+  Scale,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { CategoryBreakdownList } from '../components/CategoryBreakdownList';
 import { MonthlyChart } from '../components/MonthlyChart';
 import { SummaryCard } from '../components/SummaryCard';
+import {
+  Alert,
+  Button,
+  Card,
+  Dropdown,
+  Typography,
+  type DropdownOption,
+} from '../components/ui';
 import { fetchDashboard, reloadData } from '../services/api';
 import type {
   AccountFilter,
@@ -11,6 +26,12 @@ import type {
   SummaryMetric,
 } from '../types/finance';
 import { formatTimestamp } from '../utils/formatCurrency';
+
+const ACCOUNT_OPTIONS: DropdownOption[] = [
+  { value: 'all', label: 'All accounts' },
+  { value: 'bank', label: 'Bank account' },
+  { value: 'card', label: 'Credit card' },
+];
 
 export function OverviewPage() {
   const navigate = useNavigate();
@@ -100,82 +121,79 @@ export function OverviewPage() {
   ];
 
   const months = data?.availableMonths ?? [];
+  const fromOptions: DropdownOption[] = [
+    { value: '', label: 'Start' },
+    ...months,
+  ];
+  const toOptions: DropdownOption[] = [
+    { value: '', label: 'End' },
+    ...months,
+  ];
+
   const periodLabel =
     fromMonth || toMonth
-      ? `${fromMonth || months[0]?.value || ''} to ${toMonth || months[months.length - 1]?.value || ''}`
+      ? `${fromMonth || months[0]?.value || ''} – ${toMonth || months[months.length - 1]?.value || ''}`
       : `${months.length || 12} months`;
 
   return (
     <section className="space-y-6">
       {/* Header & Controls */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <Card
+        variant="default"
+        padding="sm"
+        className="flex flex-col gap-4 overflow-visible sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+      >
         <div className="flex flex-wrap items-center gap-2.5">
-          <select
-            aria-label="Filter by account"
+          <Dropdown
+            ariaLabel="Filter by account"
+            icon={Landmark}
             value={account}
-            onChange={(e) => setAccount(e.target.value as AccountFilter)}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 focus:border-slate-400 focus:outline-none"
-          >
-            <option value="all">All accounts</option>
-            <option value="bank">Bank account</option>
-            <option value="card">Credit card</option>
-          </select>
+            options={ACCOUNT_OPTIONS}
+            onChange={(val) => setAccount(val as AccountFilter)}
+            className="min-w-[155px]"
+          />
 
-          <div className="flex items-center gap-1.5">
-            <select
-              aria-label="From month"
+          <div className="flex flex-wrap items-center gap-2">
+            <Dropdown
+              ariaLabel="From month"
+              icon={Calendar}
+              prefix="From:"
               value={fromMonth}
-              onChange={(e) => setFromMonth(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-slate-400 focus:outline-none"
-            >
-              <option value="">From: Start</option>
-              {months.map((m) => (
-                <option key={m.value} value={m.value}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
-            <span className="text-xs text-slate-400">to</span>
-            <select
-              aria-label="To month"
+              options={fromOptions}
+              onChange={setFromMonth}
+              className="min-w-[140px]"
+            />
+            <Typography variant="caption" color="subtle">
+              to
+            </Typography>
+            <Dropdown
+              ariaLabel="To month"
+              prefix="To:"
               value={toMonth}
-              onChange={(e) => setToMonth(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-slate-400 focus:outline-none"
-            >
-              <option value="">To: End</option>
-              {months.map((m) => (
-                <option key={m.value} value={m.value}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
+              options={toOptions}
+              onChange={setToMonth}
+              className="min-w-[125px]"
+            />
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-3 sm:justify-end">
-          <span className="text-xs text-slate-500">
+          <Typography variant="caption" color="muted">
             Last load: {formatTimestamp(data?.lastLoadedAt ?? null)}
-          </span>
-          <button
-            type="button"
+          </Typography>
+          <Button
+            variant="primary"
+            size="md"
+            icon={RefreshCw}
+            loading={reloading}
             onClick={handleReload}
-            disabled={reloading}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-800 disabled:opacity-60"
           >
-            <RefreshCw
-              className={`h-4 w-4 ${reloading ? 'animate-spin' : ''}`}
-              aria-hidden="true"
-            />
             {reloading ? 'Reloading...' : 'Reload'}
-          </button>
+          </Button>
         </div>
-      </div>
+      </Card>
 
-      {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      {error && <Alert tone="error">{error}</Alert>}
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -186,9 +204,11 @@ export function OverviewPage() {
 
       {/* Charts */}
       {loading && !data ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
-          Loading dashboard...
-        </div>
+        <Card variant="default" padding="lg" className="py-12 text-center">
+          <Typography variant="body" color="muted">
+            Loading dashboard...
+          </Typography>
+        </Card>
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
